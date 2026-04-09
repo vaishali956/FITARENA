@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search Results</title>
+</head>
+<body>
+
+<h2>Search Results</h2>
+
+<!-- 🔍 FILTERS -->
+<div style="margin-bottom:20px;">
+
+  <!-- City -->
+  <input type="text" id="city" placeholder="Enter city">
+
+  <!-- Type -->
+  <select id="type">
+    <option value="">All Types</option>
+    <option value="yoga">Yoga</option>
+    <option value="gym">Gym</option>
+    <option value="sports">Sports</option>
+  </select>
+
+  <!-- Rating -->
+  <select id="rating">
+    <option value="">All Ratings</option>
+    <option value="4">4+ ⭐</option>
+    <option value="3">3+ ⭐</option>
+  </select>
+
+  <!-- Price -->
+  <select id="price">
+    <option value="">All Prices</option>
+    <option value="500">Below ₹500</option>
+    <option value="1000">Below ₹1000</option>
+  </select>
+
+</div>
+
+<!-- 📦 RESULTS -->
+<div id="results"></div>
+
+<script>
+
+// ✅ Get URL params (navbar se aaye)
+const params = new URLSearchParams(window.location.search);
+
+const cityInput = document.getElementById("city");
+const typeInput = document.getElementById("type");
+const ratingInput = document.getElementById("rating");
+const priceInput = document.getElementById("price");
+
+// ✅ Auto-fill values
+cityInput.value = params.get("city") || "";
+typeInput.value = params.get("type") || "";
+
+// 🔥 FETCH DATA FUNCTION
+async function fetchData() {
+
+  const city = cityInput.value;
+  const type = typeInput.value;
+  const rating = ratingInput.value;
+  const price = priceInput.value;
+
+  const res = await fetch(
+    `http://localhost:5000/search?city=${city}&type=${type}&rating=${rating}&price=${price}`
+  );
+
+  const data = await res.json();
+  const resultsDiv = document.getElementById("results");
+
+  resultsDiv.innerHTML = "";
+
+  if (data.length === 0) {
+    resultsDiv.innerHTML = "<p>No results found</p>";
+    return;
+  }
+
+  data.forEach(item => {
+    resultsDiv.innerHTML += `
+      <div style="border:1px solid #ccc; margin:10px; padding:10px;">
+        <h3>${item.name}</h3>
+        <p>📍 ${item.city}</p>
+        <p>🏷️ ${item.type}</p>
+        <p>⭐ ${item.rating}</p>
+        <p>💰 ₹${item.price}</p>
+      </div>
+    `;
+  });
+}
+
+
+// ⚡ LIVE UPDATE (important part)
+[cityInput, typeInput, ratingInput, priceInput].forEach(input => {
+  input.addEventListener("input", debounce(fetchData, 400));
+});
+
+// 🔁 Debounce (performance ke liye)
+function debounce(func, delay) {
+  let timer;
+  return function () {
+    clearTimeout(timer);
+    timer = setTimeout(func, delay);
+  };
+}
+
+// ✅ First load
+fetchData();
+
+</script>
+
+</body>
+</html>

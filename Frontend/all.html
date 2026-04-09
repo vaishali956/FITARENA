@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Explore All Academies</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+
+</head>
+
+<body class="bg-black">
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+
+
+<section class="py-12 px-6">
+
+<h1 class="text-4xl font-bold text-center mb-10">
+Explore All Academies
+</h1>
+
+<!-- Academies Grid -->
+<div
+id="academyContainer"
+class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto"
+></div>
+
+</section>
+
+<!-- MODAL -->
+<div
+id="detailModal"
+class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-6"
+>
+
+<div class="bg-white rounded-xl max-w-lg w-full p-6 relative">
+
+<button
+onclick="closeModal()"
+class="absolute top-3 right-4 text-2xl"
+>
+×
+</button>
+
+<div id="modalContent"></div>
+
+</div>
+
+</div>
+
+
+<script src="/Frontend/script.js"></script>
+
+</body>
+</html>

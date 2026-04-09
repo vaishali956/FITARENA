@@ -1,0 +1,162 @@
+/* src/input.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------- RESET & GLOBAL ---------------- */
+
+* {
+  box-sizing: border-box;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* IMPORTANT: prevents horizontal scroll */
+  color: black;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ---------------- HERO SECTION ---------------- */
+
+#herodiv {
+  min-height: 100vh;
+}
+
+.herosec {
+  height: 40%;
+}
+
+/* ---------------- COMMON SECTIONS ---------------- */
+
+#secdiv,
+#thirdsec,
+#fourthsec{
+  min-height: 100vh;
+}
+
+/* ---------------- IMAGE SLIDER ---------------- */
+
+.herosecimgtrack {
+  width: 100%;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* image track */
+.herosecimgs {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: slide 18s linear infinite;
+}
+
+/* each image */
+.heroimg {
+  min-width: 260px;
+  height: 280px;
+  border-radius: 18px;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.heroimg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* hover effects */
+.herosecimgtrack:hover .herosecimgs {
+  animation-play-state: paused;
+}
+
+.heroimg:hover {
+  transform: scale(1.05);
+}
+
+/* sliding animation */
+@keyframes slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-30%);
+  }
+}
+
+/* ---------------- CARDS ---------------- */
+
+.card {
+  box-shadow: 4px 8px rgb(117, 115, 115);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 4px 8px 5px white;
+  background: linear-gradient(105deg, rgb(6, 22, 47), rgb(107, 154, 224));
+}
+
+/* ---------------- DECORATIVE ELEMENTS ---------------- */
+
+.dp {
+  background: linear-gradient(135deg, rgb(140, 172, 221), #c1bbbb00);
+}
+
+#thirdsec p {
+  background: linear-gradient(135deg, rgb(32, 65, 115), #211f1f00);
+}
+
+
+
+.herosecimgtrack {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.herosecimgs {
+  display: flex;
+  width: max-content;
+  animation: infiniteScroll 20s linear infinite;
+}
+
+.heroimg {
+  min-width: 260px;
+  height: 280px;
+  margin-right: 20px;
+  border-radius: 18px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.heroimg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 🔥 TRUE INFINITE ANIMATION */
+@keyframes infiniteScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Optional: pause on hover */
+.herosecimgtrack:hover .herosecimgs {
+  animation-play-state: paused;
+}

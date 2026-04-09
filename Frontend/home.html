@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FITARENA</title>
+    <link rel="stylesheet" href="style.css">  
+    <!-- Font Awesomem-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+
+<body class="overflow-x-hidden bg-black">
+    <!--Navbar-->
+    <div id="navbar" class="text-black"></div>
+    <!-- Hero Section -->
+      <div id="herodiv" class="p-20 px-10">
+        <div class="herosec">
+            <span class=" block font-bold text-6xl text-center mt-3 text-white">FITARENA</span></br>
+              <span class="block line-clamp-2 text-center text-xl text-white"id="typingText">
+           </span>
+        </div>
+        <div class="herosecimgtrack">
+          <div class="herosecimgs">
+              <!-- First set -->
+              <div class=" heroimg"> <img src="/Frontend/images/sport.png" alt="Hero Image"> </div>
+              <div class=" heroimg"> <img src="/Frontend/images/sport.png" alt="Hero Image"> </div>
+              <div class=" heroimg"> <img src="/Frontend/images/sport.png" alt="Hero Image"> </div>
+              <div class=" heroimg"> <img src="/Frontend/images/sport.png" alt="Hero Image"> </div>
+              <div class=" heroimg"> <img src="/Frontend/images/sport.png" alt="Hero Image"> </div>
+              <!-- Duplicate set -->
+              <div class=" heroimg"> <img src="/Frontend/images/sport.png" alt="Hero Image"> </div>
+              <div class=" heroimg"> <img src="/Frontend/images/sport.png" alt="Hero Image"> </div>
+              <div class=" heroimg"> <img src="/Frontend/images/sport.png" alt="Hero Image"> </div>
+              <div class=" heroimg"> <img src="/Frontend/images/sport.png" alt="Hero Image"> </div>
+              <div class=" heroimg"> <img src="/Frontend/images/sport.png" alt="Hero Image"> </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- second section -->
+      <section id="secdiv" class="py-20 px-10 ">         
+        <!-- Heading -->
+        <h2 class="text-4xl font-bold text-center mb-4 text-white">
+          Stop Guessing. Start Training Right.
+        </h2>        
+        <p class="text-center max-w-2xl mx-auto mb-12 text-lg dp text-white">
+          Finding the right gym or sports academy is hard.
+          We make it simple to compare prices, trainers, facilities, and flexible joining plans — all in one place.
+        </p>
+        <!-- Cards Wrapper -->
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-6 md:wrap">
+            <!-- Sports Card -->
+            <div class="bg-white rounded-2xl card">
+               <img
+                   src="/Frontend/images/sport.png"
+                   alt="Sports"
+                   class="w-full h-48 object-cover rounded-t-2xl"
+                />
+                <div class="p-6">
+                   <h3 class="text-xl font-semibold mb-2">Sports Academies</h3>
+                   <p class="text-gray-600 mb-4">
+                       Discover nearby sports academies, expert coaches, training schedules, and pricing — all compared for you.
+                   </p>
+                    <a
+                      href="/Frontend/sport.html"
+                      class="inline-block font-medium hover:underline"
+                      onclick="filterCategory('sport')"
+                    >
+                       Explore Sports →
+                    </a>
+                </div>
+           </div>
+
+            <!-- Gym Card -->
+            <div class="bg-white rounded-2xl card">
+                <img
+                  src="/Frontend/images/sport.png"
+                  alt="Gym"
+                  class="w-full h-48 object-cover rounded-t-2xl"
+                />
+               <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Gyms & Fitness Centers</h3>
+                    <p class="text-gray-600 mb-4">
+                       Compare gyms based on equipment, trainers, memberships, ambience, and user reviews near you.
+                    </p>
+                    <a
+                      href="/Frontend/gym.html"
+                      class="inline-block font-medium hover:underline"
+                      onclick="filterCategory('gym')"
+                    >
+                        Explore Gyms →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Yoga Card -->
+            <div class="bg-white rounded-2xl card">
+                <img
+                  src="/Frontend/images/Gemini_Generated_Image_opz7rpopz7rpopz7.png"
+                  alt="Yoga"
+                  class="w-full h-48 object-cover rounded-t-2xl"
+                />
+               <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Yoga & Wellness</h3>
+                    <p class="text-gray-600 mb-4">
+                      Find yoga studios and wellness centers offering meditation, flexibility, and mindfulness programs.
+                    </p>
+                    <a
+                      href="/Frontend/yoga.html"
+                      class="inline-block font-medium hover:underline"
+                      onclick="filterCategory('yoga')"
+                    >
+                      Explore Yoga →
+                    </a>
+                </div>
+            </div>
+        </div>
+      </section>
+        
+    <!-- Dynamic Academies Section 
+      <section class="py-20 px-10" >
+        <h2 class="text-4xl font-bold text-center mb-4 text-white">
+          Popular Academies Near You
+        </h2>
+        <p class="text-center  mb-10 text-white">
+          Handpicked sports academies and gyms trusted by athletes.
+        </p>
+      </section> -->
+
+      <!-- third section-->
+      <section class="py-20 px-10 text-white" id="thirdsec">
+            <h2 class="text-4xl font-bold text-center mb-4">
+              Train Smarter in 3 Simple Steps
+            </h2>
+
+            <p class="text-center text-white/80 max-w-2xl mx-auto mb-14">
+              FITARENA helps you discover, compare, and choose the best fitness options —
+              without confusion or hidden costs.
+            </p>
+
+           <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 px-6">
+            <!-- Step 1 -->
+            <div class="text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-2xl font-bold">
+                   1
+                </div>
+                <h3 class="text-xl font-semibold mb-2 text-white">Search What You Need</h3>
+                <p class="text-white">
+                   Choose sports, gym, or yoga and find the best training centers near your location.
+                </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center">
+                  <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-2xl font-bold">
+                    2
+                  </div>
+                  <h3 class="text-xl font-semibold mb-2 text-white">Compare & Decide</h3>
+                  <p class="text-white">
+                    Compare prices, trainers, facilities, ambience, and reviews — all in one place.
+                  </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center">
+                  <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-2xl font-bold">
+                    3
+                  </div>
+                  <h3 class="text-xl font-semibold mb-2 text-white">Start Training</h3>
+                  <p class="text-white">
+                    Select a plan, book online, and start training — no calls, no confusion.
+                  </p>
+                </div>
+           </div>
+           <div class="text-center mt-16">
+              <div class="w-50 mx-auto mb-6">
+                <span class="leading-relaxed">
+                  Stop wasting time visiting random gyms and academies.
+                  Compare pricing, trainers, facilities, and ambience —
+                  all before you step inside.
+                </span>
+              </div>
+              <div class="text-center">
+                <button
+                  class="px-4 py-2.5 bg-gray-600 text-white rounded-lg font-medium hover:bg-gray-700"
+                  onclick="window.location.href='all.html'">
+                  Explore Near You
+                </button>
+              </div>
+            </div>
+        </section>
+
+
+        <!-- fourth section -->
+        <section class="flex items-center py-20 px-10" id="fourthsec">
+            <div class="max-w-7xl mx-auto px-6 w-full">
+                <h2 class="text-4xl font-bold text-center mb-4 text-white">
+                  Why Athletes & Fitness Lovers Trust FITARENA
+                </h2>
+
+                <p class="text-center text-gray-300 max-w-2xl mx-auto mb-14 text-white">
+                  We bring transparency, quality, and verified information so you can train with confidence.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+                <!-- Card 1 -->
+                <div class="bg-white rounded-xl p-8 card">
+                  <div class="text-3xl mb-4">🏆</div>
+                  <h3 class="text-xl font-semibold mb-2">Verified Academies</h3>
+                  <p class="text-gray-600">
+                    Every gym and academy is verified for quality, safety, and authenticity.
+                  </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-xl p-8 card">
+                  <div class="text-3xl mb-4">💰</div>
+                  <h3 class="text-xl font-semibold mb-2">Transparent Pricing</h3>
+                  <p class="text-gray-600">
+                    No hidden charges. Compare memberships and coaching fees upfront.
+                  </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-xl p-8 card">
+                   <div class="text-3xl mb-4">🧑‍🏫</div>
+                   <h3 class="text-xl font-semibold mb-2">Expert Coaches</h3>
+                   <p class="text-gray-600">
+                     Find certified trainers and experienced coaches tailored to your goals.
+                   </p>
+                </div>
+           </div>
+      </section>
+
+      <!-- fifth section -->
+      <section class="py-20 px-10 text-center text-white" id="fifthsec">
+        <h2 class="text-3xl font-bold mb-4">
+          Own a Gym or Sports Academy?
+        </h2>
+        <p class="text-gray-300 mb-6">
+          Get discovered by athletes near you and receive bookings directly through FitArena.
+        </p>
+        <button class="px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700">
+          List Your Gym
+        </button>
+      </section>
+
+      <!-- Footer -->
+      <footer class="bg-gray-100 px-10">
+            <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <!-- Brand -->
+                <div>
+                  <h3 class="text-2xl font-bold mb-3">FITARENA</h3>
+                  <p class="text-gray-600 text-sm leading-relaxed">
+                    Your trusted platform to discover and compare gyms,
+                    sports academies, and yoga studios near you.
+                  </p>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                  <h4 class=" font-semibold mb-4">Quick Links</h4>
+                  <ul class="space-y-2 text-sm">
+                    <li><a href="#" class=" text-gray-600 hover:text-black">Home</a></li>
+                    <li><a href="/Frontend/about.html" class="text-gray-600 hover:text-black">About</a></li>
+                    <li><a href="/Frontend/contact.html" class=" text-gray-600 hover:text-black">Contact</a></li>
+                    <li><a href="/Frontend/all.html" class="text-gray-600 hover:text-black">Explore</a></li>
+                  </ul>
+                </div>
+                <!-- Categories -->
+                <div>
+                  <h4 class=" font-semibold mb-4">Categories</h4>
+                  <ul class="space-y-2 text-sm">
+                    <li><a href="/Frontend/sport.html" class="text-gray-600 hover:text-black">Sports Academies</a></li>
+                    <li><a href="/Frontend/gym.html" class="text-gray-600 hover:text-black">Gyms</a></li>
+                    <li><a href="/Frontend/yoga.html" class="text-gray-600 hover:text-black">Yoga Studios</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-black">Personal Trainers</a></li>
+                  </ul>
+                </div>
+                <!-- Newsletter -->
+                <div>
+                  <h4 class=" font-semibold mb-4">Stay Updated</h4>
+                  <p class="text-sm text-gray-600 mb-4">
+                    Get fitness tips & best training places near you.
+                  </p>
+                  <form class="flex gap-2">
+                    <input 
+                      type="email" 
+                      placeholder="Enter your email"
+                      class="w-full px-3 py-2 rounded bg-gray-800 text-sm text-white outline-none focus:ring-2 focus:ring-blue-600"
+                    />
+                    <button class="px-4 py-2 bg-gray-500 text-white rounded text-sm hover:bg-gray-700 transition">
+                      Join
+                    </button>
+                  </form>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-gray-800 text-center py-4 text-sm text-black">
+              © 2026 FITARENA. All rights reserved.
+            </div>
+      </footer>
+    </div> 
+</body>
+<script src="script.js"></script> 
+</html>

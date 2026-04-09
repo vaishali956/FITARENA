@@ -1,0 +1,70 @@
+<!-- navbar.html -->
+<nav class="flex bg-white justify-between items-center px-4 shadow-sm py-2">
+
+  <a href="/Frontend/home.html" class="font-semibold text-2xl">FITARENA</a>
+
+  <div class="hidden lg:flex gap-12">
+    <a href="/Frontend/home.html" class="font-medium text-lg hover:text-blue-600">Home</a>
+    <a href="/Frontend/about.html" class="font-medium text-lg hover:text-blue-600">About</a>
+    <a href="/Frontend/contact.html" class="font-medium text-lg hover:text-blue-600">Contact</a>
+    <a href="/Frontend/all.html" class="font-medium text-lg hover:text-blue-600">Explore</a>
+  </div>
+
+  <!-- Search -->
+  <!-- Search + Filters -->
+  <form onsubmit="handleSearch(event)" 
+      class="hidden lg:flex items-center gap-2 bg-gray-100 px-3 py-2 rounded-xl shadow-sm">
+
+    <!-- City -->
+    <input 
+      type="text" 
+      id="city"
+      placeholder="City"
+      class="bg-transparent outline-none px-2 w-28"
+    >
+
+    <!-- Divider -->
+    <div class="h-5 w-px bg-gray-300"></div>
+
+    <!-- Type -->
+    <select id="type" class="bg-transparent outline-none">
+      <option value="">Type</option>
+      <option value="yoga">Yoga</option>
+      <option value="gym">Gym</option>
+      <option value="sport">Sport</option>
+    </select>
+
+    <!-- Rating -->
+    <select id="rating" class="bg-transparent outline-none">
+      <option value="">Rating</option>
+      <option value="4">4+ ⭐</option>
+      <option value="3">3+ ⭐</option>
+    </select>
+
+    <!-- Price -->
+    <select id="price" class="bg-transparent outline-none">
+      <option value="">Price</option>
+      <option value="500">₹500</option>
+      <option value="1000">₹1000</option>
+      <option value="1000">₹2000</option>
+    </select>
+
+    <!-- Button -->
+    <button class="hidden lg:block bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-900">
+      Search
+    </button>
+
+  </form>
+
+
+  <button class="hidden lg:block bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-900">
+     <a href="/Frontend/Login.html">Login</a>
+  </button>
+
+  <button class="lg:hidden p-2" onclick="handlemenu()">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+
+</nav>
+
+<script src="/Frontend/script.js"></script>

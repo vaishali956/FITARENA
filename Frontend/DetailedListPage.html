@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Academy in Details</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-black text-white">
+
+  <div id="detailsContainer" class="max-w-6xl mx-auto p-6"></div>
+
+  <script>
+    const BASE_URL = "http://localhost:5000";
+
+    function getImageUrl(path) {
+      if (!path) return "";
+      path = path.replace(/^public\//, "");
+      return path.startsWith("http")
+        ? path
+        : `${BASE_URL}/${path.replace(/^\//, "")}`;
+    }
+
+    async function loadAcademyDetails() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+
+      if (!id) {
+        alert("No ID found");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${BASE_URL}/api/academies/${id}`);
+        const academy = await res.json();
+        renderAcademy(academy);
+      } catch (err) {
+        document.getElementById("detailsContainer").innerHTML =
+          "<p class='text-red-500 text-center'>❌ Failed to load academy</p>";
+      }
+    }
+
+    function renderAcademy(academy) {
+      const container = document.getElementById("detailsContainer");
+
+      const images = academy.images?.length
+        ? academy.images
+        : [academy.image];
+
+      const mainImage = getImageUrl(images[0]);
+
+      container.innerHTML = `
+
+        <!-- IMAGE GALLERY -->
+        <div class="mb-8">
+          <img id="mainImage" src="${mainImage}" 
+               class="w-full h-96 object-cover rounded-xl shadow-lg mb-4"/>
+
+          <div class="flex gap-3 overflow-x-auto">
+            ${images.map(img => `
+              <img src="${getImageUrl(img)}"
+                   onclick="changeImage('${getImageUrl(img)}')"
+                   class="w-24 h-24 object-cover rounded-lg cursor-pointer hover:scale-105 transition border-2 border-transparent hover:border-white"/>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- DETAILS -->
+        <div class="bg-white text-black p-6 rounded-xl shadow-md mb-8">
+          <h1 class="text-3xl font-bold mb-3">${academy.name}</h1>
+
+          <p class="text-gray-600 mb-4">
+            ${academy.description || "No description available"}
+          </p>
+
+          <p class="text-sm text-gray-500 mb-2">
+            📍 ${academy.location}, ${academy.city}
+          </p>
+        </div>
+
+        <!-- PLANS -->
+        <h2 class="text-2xl font-bold mb-4">Choose Your Plan</h2>
+
+        <div class="grid md:grid-cols-3 gap-6">
+
+          <!-- SHORT TERM -->
+          <div class="bg-white text-black p-5 rounded-xl shadow hover:shadow-xl transition">
+            <h3 class="text-xl font-bold mb-2">3 Days Plan</h3>
+            <p class="text-gray-500 mb-4">Quick trial access</p>
+            <p class="text-2xl font-bold mb-4">₹100</p>
+            <button class="w-full bg-black text-white py-2 rounded-lg hover:bg-gray-800">
+              Join Now
+            </button>
+          </div>
+
+          <div class="bg-white text-black p-5 rounded-xl shadow hover:shadow-xl transition">
+            <h3 class="text-xl font-bold mb-2">7 Days Plan</h3>
+            <p class="text-gray-500 mb-4">Weekly access</p>
+            <p class="text-2xl font-bold mb-4">₹200</p>
+            <button class="w-full bg-black text-white py-2 rounded-lg hover:bg-gray-800">
+              Join Now
+            </button>
+          </div>
+
+          <div class="bg-white text-black p-5 rounded-xl shadow hover:shadow-xl transition">
+            <h3 class="text-xl font-bold mb-2">15 Days Plan</h3>
+            <p class="text-gray-500 mb-4">Half-month plan</p>
+            <p class="text-2xl font-bold mb-4">₹500</p>
+            <button class="w-full bg-black text-white py-2 rounded-lg hover:bg-gray-800">
+              Join Now
+            </button>
+          </div>
+
+          <!-- STANDARD -->
+          <div class="bg-white text-black p-5 rounded-xl shadow hover:shadow-xl transition border-2 border-green-500">
+            <h3 class="text-xl font-bold mb-2">Standard</h3>
+            <p class="text-gray-500 mb-4">Gym + Trainer</p>
+            <p class="text-2xl font-bold mb-4">₹1599/month</p>
+            <button class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700">
+              Join Now
+            </button>
+          </div>
+
+          <!-- PREMIUM -->
+          <div class="bg-white text-black p-5 rounded-xl shadow hover:shadow-xl transition border-2 border-green-500">
+            <h3 class="text-xl font-bold mb-2">Premium</h3>
+            <p class="text-gray-500 mb-4">All Access + Diet Plan</p>
+            <p class="text-2xl font-bold mb-4">₹1999/month</p>
+            <button class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700">
+              Join Now
+            </button>
+          </div>
+
+        </div>
+      `;
+    }
+
+    function changeImage(src) {
+      document.getElementById("mainImage").src = src;
+    }
+
+    document.addEventListener("DOMContentLoaded", loadAcademyDetails);
+  </script>
+
+</body>
+</html>

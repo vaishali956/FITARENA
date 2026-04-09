@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Academies</title>
+  <link href="style.css" rel="stylesheet">
+   <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body data-category="yoga" class="bg-black">
+  <h1 class="text-3xl font-bold text-center my-6">Yoga Academies Near You</h1>
+  <div id="academyContainer" class="grid grid-cols-1 md:grid-cols-3 gap-6 p-6"></div>
+  <div id="detailModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto relative p-8 shadow-2xl">
+        <button onclick="closeModal()" class="absolute top-4 right-4 bg-gray-100 hover:bg-red-100 hover:text-red-600 w-10 h-10 rounded-full flex items-center justify-center transition text-2xl font-bold">&times;</button>
+        <div id="modalContent">
+            </div>
+    </div>
+</div>
+
+  <script src="script.js"></script> 
+</body>
+</html>

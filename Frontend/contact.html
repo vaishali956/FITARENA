@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us | FitArena</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesomem-->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+
+
+<body class="bg-neutral-950 text-white">
+  <!-- NAVBAR -->
+  <div id="navbar" class="text-black"></div>
+
+  <!-- HERO SECTION -->
+  <section class="w-full py-20 text-center px-6">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">Get in Touch</h1>
+    <p class="text-white/70 max-w-2xl mx-auto">
+      Have questions, feedback, or want to list your gym?  
+      We’re here to help you train smarter.
+    </p>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="max-w-6xl mx-auto px-6 pb-24 grid grid-cols-1 md:grid-cols-2 gap-12">
+
+    <!-- LEFT: CONTACT INFO -->
+    <div>
+      <h2 class="text-2xl font-semibold mb-6">Let’s Talk</h2>
+      <p class="text-white/70 mb-8">
+        Whether you're an athlete looking for the right training space
+        or a gym owner wanting to grow, feel free to reach out.
+      </p>
+
+      <div class="space-y-6 text-white/80">
+        <div>
+          <p class="font-medium text-white">📧 Email</p>
+          <p>support@fitarena.com</p>
+        </div>
+
+        <div>
+          <p class="font-medium text-white"><i class="fa-brands fa-whatsapp"></i> Whatsapp </p>
+          <a href="https://wa.me/919569886157" target="_blank">
+            Connect on WhatsApp
+          </a>
+        </div>
+
+        <div>
+          <p class="font-medium text-white">📍 Location</p>
+          <p>India</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: CONTACT FORM -->
+    <div class="bg-neutral-900 p-8 rounded-2xl shadow-lg">
+      <h2 class="text-2xl font-semibold mb-6">Send a Message</h2>
+
+      <form action="/contact" method="POST" class="space-y-5">
+        <input
+          type="text"
+          name="name"
+          placeholder="Your Name"
+          required
+          class="w-full px-4 py-3 rounded-lg bg-neutral-800 border border-white/10 focus:outline-none focus:border-white/30"
+        />
+
+        <input
+          type="email"
+          name="email"
+          placeholder="Your Email"
+          required
+          class="w-full px-4 py-3 rounded-lg bg-neutral-800 border border-white/10 focus:outline-none focus:border-white/30"
+        />
+
+        <select
+          name="type"
+          class="w-full px-4 py-3 rounded-lg bg-neutral-800 border border-white/10 focus:outline-none focus:border-white/30"
+        >
+          <option value="">I am a...</option>
+          <option value="user">Fitness Enthusiast</option>
+          <option value="owner">Gym / Academy Owner</option>
+        </select>
+
+        <textarea
+          name="message"
+          rows="4"
+          placeholder="Your Message"
+          required
+          class="w-full px-4 py-3 rounded-lg bg-neutral-800 border border-white/10 focus:outline-none focus:border-white/30"
+        ></textarea>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-lg bg-white text-black font-semibold hover:bg-white/90 transition"
+        >
+          Send Message
+        </button>
+      </form>
+    </div>
+
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="bg-neutral-900 py-16 text-center px-6">
+    <h2 class="text-3xl font-bold mb-4">Ready to Train Smarter?</h2>
+    <p class="text-white/70 mb-6">
+      Discover gyms and academies that match your goals, budget, and schedule.
+    </p>
+    <a href="/"
+       class="inline-block px-8 py-3 rounded-lg bg-white text-black font-semibold hover:bg-white/90 transition">
+      Explore Now
+    </a>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
